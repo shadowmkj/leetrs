@@ -11,6 +11,8 @@ pub enum Language {
     Pandas,
     Mysql,
     Postgres,
+    #[value(name = "javascript")]
+    JavaScript,
 }
 
 impl From<&String> for Language {
@@ -21,6 +23,7 @@ impl From<&String> for Language {
             "pythondata" => Self::Pandas,
             "mysql" => Self::Mysql,
             "postgresql" => Self::Postgres,
+            "javascript" => Self::JavaScript,
             _ => Self::Mysql,
         }
     }
@@ -34,6 +37,7 @@ impl From<String> for Language {
             "pythondata" => Self::Pandas,
             "mysql" => Self::Mysql,
             "postgresql" => Self::Postgres,
+            "javascript" => Self::JavaScript,
             _ => Self::Mysql,
         }
     }
@@ -48,6 +52,7 @@ impl Language {
             Language::Mysql => "mysql",
             Language::Pandas => "pythondata",
             Language::Postgres => "postgresql",
+            Language::JavaScript => "javascript",
         }
     }
 
@@ -57,6 +62,7 @@ impl Language {
             "py" => Language::Python,
             "rs" => Language::Rust,
             "sql" => Language::Mysql,
+            "js" => Language::JavaScript,
             _ => Language::Mysql,
         }
     }
@@ -67,6 +73,7 @@ impl Language {
             Language::Python | Language::Pandas => "py",
             Language::Rust => "rs",
             Language::Mysql | Language::Postgres => "sql",
+            Language::JavaScript => "js",
         }
     }
 
@@ -79,6 +86,7 @@ impl Language {
             Language::Python | Language::Pandas | Language::Mysql => "#",
             Language::Rust => "//",
             Language::Postgres => "--",
+            Language::JavaScript => "//",
         }
     }
 }

@@ -80,6 +80,7 @@ mod tests {
             (Language::Pandas, "pythondata", "py", "#"),
             (Language::Mysql, "mysql", "sql", "#"),
             (Language::Postgres, "postgresql", "sql", "--"),
+            (Language::JavaScript, "javascript", "js", "//"),
         ];
 
         for (lang, slug, ext, prefix) in cases {
@@ -91,12 +92,7 @@ mod tests {
         }
 
         // Unknown slugs and extensions fall back to Mysql safely
-        assert_eq!(
-            Language::from("javascript".to_string()).to_lang_slug(),
-            "mysql"
-        );
         assert_eq!(Language::from("".to_string()).to_lang_slug(), "mysql");
-        assert_eq!(Language::from_extension("js").to_lang_slug(), "mysql");
         assert_eq!(Language::from_extension("").to_lang_slug(), "mysql");
     }
 

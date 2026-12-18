@@ -23,6 +23,7 @@ Currently, only **Python 3** (`python3`) and **Rust** (`rust`) are fully tested 
 | **Pandas** | `pythondata` | `.py` | `#` | `# id=1 slug=two-sum lang=pythondata` |
 | **MySQL** | `mysql` | `.sql` | `#` / `--` | `# id=1 slug=two-sum lang=mysql` |
 | **PostgreSQL** | `postgresql` | `.sql` | `--` | `-- id=1 slug=two-sum lang=postgresql` |
+| **JavaScript** | `javascript` | `.js` | `//` | `// id=1 slug=two-sum lang=javascript` |
 
 ---
 
@@ -31,4 +32,4 @@ Currently, only **Python 3** (`python3`) and **Rust** (`rust`) are fully tested 
 When running `leetrs test` or `leetrs submit`:
 1. `leetrs` inspects the top header line of the file.
 2. If `lang=...` is found, `leetrs` uses that exact language slug.
-3. If no header line exists, `leetrs` falls back to inferring language from the file extension (`.rs` → `rust`, `.py` → `python3`, `.sql` → `mysql`).
+3. If no header line exists, `leetrs` falls back to inferring language from the file extension (`.rs` → `rust`, `.py` → `python3`, `.sql` → `mysql`, `.js` → `javascript`).
