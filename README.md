@@ -307,6 +307,7 @@ comment formats:
 | **Pandas**     | `pythondata`  | `.py`          | `# id=1 slug=two-sum lang=pythondata`  |
 | **MySQL**      | `mysql`       | `.sql`         | `# id=1 slug=two-sum lang=mysql`       |
 | **PostgreSQL** | `postgresql`  | `.sql`         | `-- id=1 slug=two-sum lang=postgresql` |
+| **JavaScript** | `javascript`  | `.js`          | `// id=1 slug=two-sum lang=javascript` |
 
 ---
 

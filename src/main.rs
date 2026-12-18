@@ -233,6 +233,23 @@ mod tests {
     }
 
     #[test]
+    fn test_parse_tui_with_javascript_language() {
+        let cli = Cli::try_parse_from(["leetrs", "tui", "javascript"]).unwrap();
+        match cli.command {
+            Some(Commands::Tui { language }) => {
+                assert_eq!(language, Some(Language::JavaScript));
+            }
+            other => panic!("unexpected command: {:?}", other),
+        }
+    }
+
+    #[test]
+    fn test_parse_tui_rejects_java_script_language() {
+        let err = Cli::try_parse_from(["leetrs", "tui", "java-script"]).unwrap_err();
+        assert_eq!(err.kind(), clap::error::ErrorKind::InvalidValue);
+    }
+
+    #[test]
     fn test_parse_daily_with_language_and_preview() {
         let cli = Cli::try_parse_from(["leetrs", "daily", "rust", "-p"]).unwrap();
         match cli.command {
